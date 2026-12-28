@@ -1,0 +1,12 @@
+{
+  "network": "flights",
+  "algorithm": "Ed25519",
+  "public_key": "QkIJgz3ONaga4JuaBCLtz8T6MrXFpIrFFe3gBhZDoYA",
+  "signature": "FLko65y_M4HTsW-_HVLHDxm5mTFsZQ856FyhOXH24tWm6pwewV7QbOY6i2ORqEpOejqXYRGpXSkLK1-1vgl1Cw",
+  "signed_file": "flights.network.json",
+  "registry": {
+    "status": "local-trust",
+    "air": null,
+    "note": "NANDA/NandaIndex not connected yet; trust is anchored by the key pinned in the bazaar (plan D6-B)."
+  }
+}

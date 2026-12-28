@@ -1,0 +1,47 @@
+/* Agent Bazaar layer (origin A). Appended after the nsDeploy theme. */
+.bazaar{max-width:980px;margin:0 auto;padding:24px 16px 8px;color:var(--ns-fg);overflow-y:auto}
+.bazaar-hero h1{margin:0;font-size:34px;letter-spacing:-.5px}
+.bazaar-tagline{color:var(--ns-muted);margin:6px 0 10px;max-width:640px}
+.bazaar-steps{display:flex;gap:18px;margin:0 0 16px;padding:0;list-style:none;color:var(--ns-primary);font-weight:600}
+.bazaar-steps li::before{content:"→ ";color:var(--ns-accent)}
+.bazaar-steps li:first-child::before{content:""}
+.bazaar-ask{display:flex;gap:8px;margin-bottom:16px}
+.bazaar-input{flex:1;padding:12px 14px;border:1px solid var(--ns-border);border-radius:var(--ns-radius);font-size:16px}
+.bazaar button{padding:10px 16px;border:0;border-radius:var(--ns-radius);background:var(--ns-user-bg);color:#fff;font-weight:600;cursor:pointer}
+.bazaar-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bazaar-card{background:var(--ns-panelbg);border:1px solid var(--ns-border);border-radius:var(--ns-radius);padding:14px;transition:border-color .3s,box-shadow .3s}
+.bazaar-card[data-verdict="ok"]{border-color:var(--ns-accent);box-shadow:0 4px 18px rgba(20,184,166,.18)}
+.bazaar-card[data-verdict="refused"]{border-color:#e11d48;opacity:.85}
+.bazaar-card h3{margin:0 0 2px}
+.bazaar-origin{margin:0;color:var(--ns-primary);font-size:13px;font-family:ui-monospace,monospace}
+.bazaar-blurb{color:var(--ns-muted);margin:6px 0 10px;font-size:14px}
+.bazaar-checks{list-style:none;margin:0;padding:0;font-size:14px}
+.bazaar-checks li{padding:2px 0;color:var(--ns-muted)}
+.bazaar-checks li[data-status="pass"]{color:#0f766e}
+.bazaar-checks li[data-status="fail"]{color:#be123c;font-weight:600}
+.bazaar-card-status{margin:10px 0 0;font-weight:600;font-size:14px}
+.bazaar-team{font-size:18px;font-weight:700;color:#0f766e;margin:16px 0 0}
+.bazaar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:16px}
+.bazaar-panel{background:var(--ns-panelbg);border:1px solid var(--ns-border);border-radius:var(--ns-radius);padding:14px;margin-top:12px}
+.bazaar-grid .bazaar-panel{margin-top:0}
+.bazaar-panel h2{margin:0 0 8px;font-size:17px}
+.bazaar-trace{margin:0;padding-left:18px;font-size:13px;color:var(--ns-muted);max-height:260px;overflow-y:auto}
+.bazaar-muted{color:var(--ns-muted);font-size:14px}
+.bazaar-mock-note{background:#fef9c3;border:1px solid #fde68a;border-radius:8px;padding:8px;font-size:13px}
+.bazaar-itinerary-item{border-top:1px solid var(--ns-border);padding:8px 0}
+.bazaar-itinerary-item p{margin:2px 0;color:var(--ns-muted);font-size:14px}
+.bazaar-source{color:var(--ns-primary);font-size:13px}
+.bazaar-price{font-weight:700;color:var(--ns-fg)!important}
+.bazaar-total{font-weight:700;margin-top:10px}
+.bazaar-peer-form,.bazaar-byok-form{display:flex;flex-wrap:wrap;gap:8px}
+.bazaar-peer-form input,.bazaar-byok-form input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--ns-border);border-radius:var(--ns-radius)}
+.bazaar-footer{color:var(--ns-muted);font-size:13px;padding:18px 0 8px}
+.bazaar-modal{position:fixed;inset:0;background:rgba(15,42,67,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.bazaar-modal[hidden]{display:none}
+.bazaar-modal-card{background:#fff;border-radius:var(--ns-radius);padding:22px;max-width:480px;margin:16px;color:var(--ns-fg)}
+.bazaar-consent-list{font-family:ui-monospace,monospace;font-size:13px}
+.bazaar-modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.bazaar-consent-decline{background:#e2e8f0!important;color:var(--ns-fg)!important}
+/* The bazaar layer sits above the chat runtime; let the page scroll. */
+html,body{overflow-y:auto!important;height:auto!important}
+#app{height:auto!important;min-height:100vh;overflow:visible!important}

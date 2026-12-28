@@ -1,48 +1,49 @@
-# Demo LLM key (D4-b) — placeholder only, no real key
+# BYOK + No-Key Demo Mode — Decision Record
 
-Decision (D4-b): the live site's default path seeds a **demo DeepSeek key**
-into the visitor's browser (BYOK profile in localStorage), so judges can
-open the site and run it with zero friction. BYOK stays available for
-visitors who prefer their own key.
+Decision (updated **2026-12-18**): Agent Bazaar uses **BYOK + no-key demo
+mode**. The earlier D4-b plan (seeding a capped DeepSeek key into visitor
+`localStorage`) is **cancelled** per the organizers' Dec 17 FAQ.
 
-## How it is funded (to be done at deploy time, by Wen)
+## Why D4-b was cancelled
 
-- Wen creates a **separate DeepSeek account/key for the demo only**, tops
-  it up with a small prepaid balance (**~$5 cap**), and rotates the key
-  after the contest ends.
-- The key is public by design (anyone can read it from the page source or
-  localStorage). The only hard limit is the prepaid balance: a leaked key
-  can burn at most the balance on that account. Never use a production key
-  or an account with auto-recharge.
-- Cost estimate: one full team run is ~10–20 short calls; at DeepSeek-V3
-  prices (~$0.3–$1 per million tokens) $5 covers hundreds of demos.
+Per the Open Agentic Web Challenge organizers' Dec 17 FAQ:
 
-## How it is wired (M2 work, not in this skeleton)
+- Publisher API keys must never be embedded in or shipped with the page.
+- Visitor API keys must stay in the visitor's browser and be sent **only**
+  to the visitor's chosen model router — never to the publisher's server
+  or to peer agent sites.
+- Judges bring their own keys (any OpenAI-compatible endpoint) when
+  testing live model execution.
+- No NANDA integration is required; local Ed25519 pinned trust is reported
+  honestly in the UI.
 
-- The bazaar `site.js` seeds a `Demo` BYOK profile (localStorage key
-  `nsweb-byok-profiles-v1`) with:
-  - `base_url`: `https://api.deepseek.com/v1`
-  - `model`: `deepseek-chat`
-  - `api_key`: the demo key (placeholder below until Wen fills it in at
-    deploy time — **never commit the real key**).
-- The key never goes into the manifest or any network definition (the spec
-  forbids it there). It only lives in the visitor's browser localStorage,
-  exactly like a BYOK key.
-- The demo video uses Wen's own key via BYOK (typed off-camera), not the
-  demo key, so the video shows real model behavior.
+## How Agent Bazaar works now
 
-## Placeholder
+### 1. No-key demo mode (zero friction, zero spend)
 
-```
-DEMO_DEEPSEEK_API_KEY=<fill in at deploy time, never commit>
-DEMO_DEEPSEEK_MODEL=deepseek-chat
-DEMO_DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
-```
+A visitor or judge with **no API key** still sees the complete bazaar flow:
 
-## Fallback
+1. Enter or submit the pre-filled Austin weekend prompt.
+2. Review and approve the cross-origin **consent** dialog listing the
+   external origins to contact.
+3. Watch real **four-step peer verification** run live against the peer
+   origins: manifest exact-name match → Ed25519 signature over the
+   network definition → local pinned-key trust → peer policy check (with
+   per-fetch timeouts and fail-closed refusals).
+4. See the team form and assemble a deterministic, clearly labeled mock
+   itinerary (`mode: "no-key"`, `mock: true`) under the $800 budget, with
+   each item attributed to its peer (`flights`, `stays`, `local-guide`).
 
-If Wen decides against any key exposure, delete the seeding code and the
-site is pure BYOK (judges paste their own key). That is a worse judge
-experience and Devpost's Testing clause expects the project to be testable
-"free of charge and without any restriction", which is why (b) is the
-default.
+No LLM provider is called, no key is needed, and no money is spent.
+
+### 2. BYOK live runs (bring your own key)
+
+Judges or visitors with an OpenAI-compatible endpoint can configure their
+own router base URL, model, and API key in the **Your model key (BYOK)**
+panel:
+
+- Stored only in origin-isolated `localStorage` (`nsweb-byok-profiles-v1`)
+  and deletable at any time with one click.
+- Sent only to the router chosen by the visitor — never attached to peer
+  verification requests, never sent to peer origins, and never written to
+  manifests, network definitions, or traces.

@@ -487,3 +487,13 @@ mcpgate 服务:
 - mcpgate CORS：PR [#20](https://github.com/sunwen1983/mcpgate/pull/20)（分支 `feature/cors-browser-mcp`，commit `d6aca6e`），只开 `/mcp/` 与 `/healthz`，`Allow-Origin: *`，OPTIONS 在 auth 之前回 200；4 个新测试全过，`go test ./...` 全绿，CI build success。**未合并，等 Wen 点头。**
 - 未验证：浏览器内真实跑通（本环境无浏览器）；Pages 部署后的真实 CORS 头；MCP 后端（mock 数据服务）还没写；HOCON 里的 mcpgate URL（`agent-bazaar-mcpgate.fly.dev`）与 Pages 子域都是占位，部署时确认。
 - 已知注意点：Git Data API 拒绝在空仓库建 blob（409），新仓库需先用 Contents API seed 一个文件（`/tmp/seed_repo.py`）；`gh` CLI 未登录、`git push` 无 credential，分支/PR 推送走 API 脚本（`/tmp/create_pr.py`）；nsdeploy 需用 `PYTHONPATH` 指到 clone 目录才能跑（venv 里没有装 nsdeploy 包本身）。
+
+---
+
+## 12. M2 进度（2026-12-15，Wen 批准仓库内正常跑 git/构建/测试后实现）
+
+- 集市 UI 已建（concierge `site.js` 单文件：纯逻辑 + UI，nsdeploy 原样拷贝进 bundle）：一句话输入框、同意弹窗（一次列明 peer origin，session 内记住）、三张 agent 卡片 + 每卡四步验证徽章（manifest 精确名 → Ed25519 签名 → 本地信任 pin 公钥 → peer policy）、trace 面板、行程单区、执行上限（深度/调用数/时限，超限可见报错 fail closed）、BYOK 设置（存 nsDeploy 同格式 profile，可删除；demo key seeding 占位为空，部署时填）。
+- 信任文件：`scripts/sign-peers.mjs` 给每个 peer 网络签名，`<network>.trust.json` 放在 manifest 旁，公钥 pin 进 concierge `site.js`；私钥在 gitignored `.keys/`。`build-bundles.sh` 重建后自动重签（已实跑验证）。
+- 拒绝案例可演示：UI 内置 tampered-peer fixture 走同一状态机被拒；任意 peer URL 可贴入验证。
+- 本地验证证据：`node --test tests/bazaar-core.test.mjs` 10/10 过；`node scripts/e2e-local.mjs` 三 origin 真 HTTP 全绿（3 peer 四步全过、冒充 key 被拒、未知网络被拒、行程 $742 < $800）；`node scripts/serve-local.mjs` 后开 http://127.0.0.1:8101 可手动演示魔法瞬间（离线 mock 数据，明确标注）。
+- 仍需 Wen：Cloudflare Pages 三项目 + fly.io mcpgate 部署账号、约 $5 DeepSeek demo key（Key B）、mcpgate CORS PR #20 合并决定、M4 视频。真实浏览器跑通与部署后 CORS 头仍未验证。

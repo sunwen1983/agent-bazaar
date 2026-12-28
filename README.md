@@ -80,17 +80,41 @@ Cloudflare Pages — not by the smoke server).
   - C: `https://agent-bazaar-stays.pages.dev`
 - Tool gateway: mcpgate on fly.io at
   `https://agent-bazaar-mcpgate.fly.dev` (placeholder — fly.io app not
-  created yet). Browser → mcpgate needs the CORS support added in
-  mcpgate (PR forthcoming); without it, cross-origin MCP calls are blocked.
-- Demo LLM key: see `docs/demo-key.md`. No real key is in this repo, ever.
+  created yet). Browser → mcpgate needs the CORS support in mcpgate PR #20
+  (unmerged, awaiting Wen's decision); without it, cross-origin MCP
+  calls are blocked. Local verification uses mocks and does not need it.
+- Model keys (BYOK + no-key demo mode): see `docs/demo-key.md`. No
+  publisher or embedded LLM key is shipped or seeded; visitors run the
+  no-key demo flow out of the box or bring their own OpenAI-compatible
+  key in the browser.
 
 ## Status
 
-M1 skeleton (2026-11-16): networks + manifests + links + three-origin
-bundles generate and smoke-test. Not yet verified in a real browser; the
-bazaar UI (card wall, verification panel, trace, BYOK seeding) is M1/M2
-work. MCP backends (mock data) are not written yet — the HOCON files
-reference their planned mcpgate URLs.
+M3 slice 1 (2026-12-22): switched from the cancelled D4-b demo-key
+seeding plan to pure **BYOK + no-key demo mode** (no embedded or seeded
+key anywhere; `demoItinerary` explicitly reports `mode: "no-key"` while
+keeping the full consent + four-step peer verification flow), added a
+per-fetch timeout (`timeoutMs`, default 8000 ms, fail closed) to
+`verifyPeer`, and added the automated §6 interop self-check
+(`scripts/selfcheck.mjs`, checklist in `docs/m3-selfcheck.md`). Peer
+networks remain signed by `scripts/sign-peers.mjs`
+(`<network>.trust.json` beside each manifest; private keys gitignored in
+`.keys/`).
+
+Local verification (no deployment, no keys, no spend):
+
+```bash
+node --test tests/bazaar-core.test.mjs   # 12 unit tests
+node scripts/e2e-local.mjs               # 3 origins over real HTTP
+node scripts/selfcheck.mjs               # automated §6 interop self-check
+node scripts/serve-local.mjs             # then open http://127.0.0.1:8101
+```
+
+Not yet done (unverified): Cloudflare Pages / fly.io deployment,
+real-browser run, official conformance script
+(`node conformance/check_site.mjs https://agent-bazaar.pages.dev/`)
+after deploy, and mcpgate CORS merge (browser→mcpgate MCP calls need it;
+the no-key demo path does not).
 
 ## Disclosure (Devpost "New & Existing")
 

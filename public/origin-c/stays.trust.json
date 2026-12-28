@@ -1,0 +1,12 @@
+{
+  "network": "stays",
+  "algorithm": "Ed25519",
+  "public_key": "nNJ3V6ZF0erXo3gFjVcvhLTeTSbzreLmMLxPpDzjqqg",
+  "signature": "MKb6C-zsl9bWcru-q6CA_b7fEesW2QrsLWFvCW_n9VZNPTr1gF5wmwj-zWZM6gbVZjMI-0qx_TneYNEVK3KqBQ",
+  "signed_file": "stays.network.json",
+  "registry": {
+    "status": "local-trust",
+    "air": null,
+    "note": "NANDA/NandaIndex not connected yet; trust is anchored by the key pinned in the bazaar (plan D6-B)."
+  }
+}

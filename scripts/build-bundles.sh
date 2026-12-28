@@ -49,5 +49,25 @@ echo "== origin C: stays + local-guide (merged)"
   --static-bundle --out "$TMP/guide" --site-url "$ORIGIN_C"
 "$ROOT/scripts/merge-origin-c.py" "$ROOT/public/origin-c" "$TMP/guide"
 
+# Cross-origin verifyPeer step 2 fetches <network>.trust.json, so Cloudflare
+# Pages must serve trust files with CORS headers on each peer origin.
+ensure_cors_rule() {
+  local headers_file="$1"
+  local path="$2"
+  if ! grep -Fqx "$path" "$headers_file"; then
+    if [ -s "$headers_file" ] && [ -n "$(tail -c 1 "$headers_file")" ]; then
+      printf '\n' >> "$headers_file"
+    fi
+    printf '%s\n  Access-Control-Allow-Origin: *\n' "$path" >> "$headers_file"
+  fi
+}
+
+ensure_cors_rule "$ROOT/public/origin-b/_headers" "/flights.trust.json"
+ensure_cors_rule "$ROOT/public/origin-c/_headers" "/stays.trust.json"
+ensure_cors_rule "$ROOT/public/origin-c/_headers" "/local-guide.trust.json"
+
+echo "== signing peer networks + pinning keys"
+node "$ROOT/scripts/sign-peers.mjs"
+
 echo "== bundles regenerated under $ROOT/public"
 find "$ROOT/public" -maxdepth 2 -name "agent-manifest.json" -o -maxdepth 2 -name "*.network.json" | sort

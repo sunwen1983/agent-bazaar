@@ -1,8 +1,8 @@
 # Deployment prep — Agent Bazaar (M1)
 
 Nothing here is deployed yet. This is the checklist and the exact
-commands for deploy day. Two different keys are involved — do not
-confuse them (see "Keys" below).
+commands for deploy day. Only one key is involved (Key A for mcpgate; no
+publisher LLM key is shipped — see `docs/demo-key.md`).
 
 ## What gets deployed
 
@@ -20,7 +20,7 @@ after renaming. The bundles already contain `_headers` with
 `Access-Control-Allow-Origin: *` on the manifest/network/links files;
 Pages serves them as-is, no build step, no Functions needed.
 
-## Keys — two different ones
+## Keys
 
 ### Key A — mcpgate demo API key (gateway auth)
 
@@ -34,18 +34,8 @@ Pages serves them as-is, no build step, no Functions needed.
   updating both places.
 - **Never** reuse a key from any other service for this.
 
-### Key B — DeepSeek demo LLM key (model calls)
-
-- **What**: funds the default model path in the demo (see
-  `docs/demo-key.md`, decision D4-b).
-- **Created by Wen at deploy time**: a **separate DeepSeek account/key
-  for the demo only**, topped up with a small prepaid balance (**~$5
-  cap**). Never a production key, never an account with auto-recharge.
-- **Where it goes**: seeded into the visitor's browser localStorage by
-  the site's `site.js` (M2 work) — **never committed to the repo**.
-  The demo video uses Wen's own key via BYOK (typed off-camera).
-- **Fallback**: if Wen decides against any key exposure, delete the
-  seeding code and the site is pure BYOK (worse judge experience).
+LLM calls use pure BYOK + no-key demo mode (see `docs/demo-key.md`): no
+publisher LLM key is created, embedded, or seeded.
 
 ## What Wen must provide (checklist)
 
@@ -56,7 +46,6 @@ Pages serves them as-is, no build step, no Functions needed.
       256 MB — verify current pricing at deploy time): for
       `agent-bazaar-mcpgate`. `flyctl` installed, `fly auth login`.
 - [ ] **Key A** (generated at deploy time, see above).
-- [ ] **Key B** (separate DeepSeek account + ~$5 prepaid, see above).
 - [ ] A machine to run the deploys from (his Mac is fine — `wrangler`
       and `flyctl` both install there; no local Docker needed, fly uses
       a remote builder).
@@ -119,5 +108,5 @@ changed, this is a few dollars a month at most.
    cross-origin peer load, and the MCP calls in the trace. This is the
    check the VM could not do locally — it is the first thing to do
    once the public URLs exist.
-3. Only then is M1 done and M2 (marketplace UI: card wall, verification
-   panel, trace, BYOK demo-key seeding) unblocked.
+3. Only then is deployment verified and post-deploy conformance checking
+   (see `docs/m3-selfcheck.md`) unblocked.

@@ -1,0 +1,12 @@
+{
+  "network": "local-guide",
+  "algorithm": "Ed25519",
+  "public_key": "hZ-Br6zDvVIMZ7r0D6CSIOn5VU1QtCJ4g1s33nzSHQ4",
+  "signature": "86S5gzL96Sg-vhg2ELGk5aeR7ppXC1E5zR75Jbpn1e4Rs1LbbeURKJMfPm-aTKlKDV4jDOkeJrLqfqL-4x2oCw",
+  "signed_file": "local-guide.network.json",
+  "registry": {
+    "status": "local-trust",
+    "air": null,
+    "note": "NANDA/NandaIndex not connected yet; trust is anchored by the key pinned in the bazaar (plan D6-B)."
+  }
+}

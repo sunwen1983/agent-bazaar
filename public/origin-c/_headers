@@ -14,3 +14,7 @@
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
 /local-guide.network.json
   Access-Control-Allow-Origin: *
+/stays.trust.json
+  Access-Control-Allow-Origin: *
+/local-guide.trust.json
+  Access-Control-Allow-Origin: *
